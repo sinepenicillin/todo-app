@@ -29,15 +29,15 @@ export function GoalRow({ goal }: { goal: GoalDTO }) {
   });
 
   return (
-    <article data-testid="goal-row" data-goal-title={goal.title} className="rounded-lg border bg-white p-4">
+    <article data-testid="goal-row" data-goal-title={goal.title} className="rounded-xl border border-hairline bg-canvas shadow-card p-4">
       <div className="flex flex-wrap items-end gap-2">
         <label className="flex-1">
-          <span className="block text-sm text-slate-600">목표 이름 ({goal.year})</span>
-          <input className="w-full rounded border px-2 py-1" value={title} onChange={(e) => setTitle(e.target.value)} />
+          <span className="block text-sm text-muted">목표 이름 ({goal.year})</span>
+          <input className="w-full rounded-xl border border-hairline px-2 py-1" value={title} onChange={(e) => setTitle(e.target.value)} />
         </label>
         <button
           type="button"
-          className="rounded border px-3 py-1"
+          className="rounded-xl border border-hairline px-3 py-1"
           onClick={() => {
             if (title.trim() === '') {
               setError('목표 이름을 입력하세요.');
@@ -49,17 +49,17 @@ export function GoalRow({ goal }: { goal: GoalDTO }) {
         >
           이름 저장
         </button>
-        <button type="button" className="rounded px-3 py-1 text-red-700 hover:bg-red-50" onClick={() => remove.mutate()}>
+        <button type="button" className="rounded-xl px-3 py-1 text-error hover:bg-rausch-tint" onClick={() => remove.mutate()}>
           목표 삭제
         </button>
       </div>
-      {error && <p role="alert" className="mt-2 text-sm text-red-700">{error}</p>}
+      {error && <p role="alert" className="mt-2 text-sm text-error">{error}</p>}
 
       <p className="mt-3 text-sm" aria-live="polite">
         목표 진행률{' '}
         <strong data-testid="goal-percent">{progress.data ? `${progress.data.progress.percent}%` : '…'}</strong>
         {progress.data && (
-          <span className="text-slate-500"> ({progress.data.progress.done}/{progress.data.progress.total} 완료)</span>
+          <span className="text-muted"> ({progress.data.progress.done}/{progress.data.progress.total} 완료)</span>
         )}
       </p>
 
@@ -70,7 +70,7 @@ export function GoalRow({ goal }: { goal: GoalDTO }) {
           </li>
         ))}
         {plans.data && plans.data.plans.length === 0 && (
-          <li className="text-slate-400">연결된 주간 계획이 없습니다. 주간 화면에서 연결하세요.</li>
+          <li className="text-muted-soft">연결된 주간 계획이 없습니다. 주간 화면에서 연결하세요.</li>
         )}
       </ul>
     </article>

@@ -1,1 +1,65 @@
 @import "tailwindcss";
+
+/* Design tokens based on the Airbnb-style system:
+   white canvas, ink text, one Rausch accent, hairline borders, soft card shadow.
+   Light values are the defaults; dark values follow the OS setting. */
+:root {
+  --canvas: #ffffff;
+  --ink: #222222;
+  --body: #3f3f3f;
+  --muted: #6a6a6a;
+  --muted-soft: #929292;
+  --hairline: #dddddd;
+  --hairline-soft: #ebebeb;
+  --surface-soft: #f7f7f7;
+  --rausch: #ff385c;
+  --rausch-active: #e00b41;
+  --rausch-tint: #fff1f3;
+  --error: #c13515;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #121212;
+    --ink: #f5f5f5;
+    --body: #dedede;
+    --muted: #a3a3a3;
+    --muted-soft: #7a7a7a;
+    --hairline: #333333;
+    --hairline-soft: #262626;
+    --surface-soft: #1d1d1d;
+    --rausch: #ff5a75;
+    --rausch-active: #ff385c;
+    --rausch-tint: #2a1116;
+    --error: #ff6b6b;
+  }
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-ink: var(--ink);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-muted-soft: var(--muted-soft);
+  --color-hairline: var(--hairline);
+  --color-hairline-soft: var(--hairline-soft);
+  --color-surface-soft: var(--surface-soft);
+  --color-rausch: var(--rausch);
+  --color-rausch-active: var(--rausch-active);
+  --color-rausch-tint: var(--rausch-tint);
+  --color-error: var(--error);
+
+  --shadow-card: rgba(0, 0, 0, 0.02) 0 0 0 1px, rgba(0, 0, 0, 0.04) 0 2px 6px 0, rgba(0, 0, 0, 0.1) 0 4px 8px 0;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", Roboto, "Helvetica Neue", sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+  :focus-visible {
+    outline: 2px solid var(--rausch);
+    outline-offset: 2px;
+  }
+}

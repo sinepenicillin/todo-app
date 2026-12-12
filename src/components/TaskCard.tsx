@@ -39,7 +39,7 @@ export function TaskCard({ task, plans }: Props) {
       data-testid="task-card"
       data-task-title={task.title}
       data-status={task.status}
-      className={`rounded border bg-white p-3 shadow-sm ${isDragging ? 'opacity-50' : ''}`}
+      className={`rounded-xl border border-hairline bg-canvas shadow-card p-3 shadow-card ${isDragging ? 'opacity-50' : ''}`}
     >
       {/* The whole title area is the drag handle. Controls below stay outside it, so they never start a drag. */}
       <div
@@ -48,13 +48,13 @@ export function TaskCard({ task, plans }: Props) {
         {...attributes}
         {...listeners}
       >
-        <span aria-hidden="true" className="select-none text-slate-400">
+        <span aria-hidden="true" className="select-none text-muted-soft">
           ⠿
         </span>
         <div className="min-w-0 flex-1">
           <p className="truncate font-medium">{task.title}</p>
-          <p className="truncate text-xs text-slate-500">{context}</p>
-          <p className="text-xs text-slate-400">{task.date}</p>
+          <p className="truncate text-xs text-muted">{context}</p>
+          <p className="text-xs text-muted-soft">{task.date}</p>
         </div>
       </div>
 
@@ -64,7 +64,7 @@ export function TaskCard({ task, plans }: Props) {
         </label>
         <select
           id={`status-${task.id}`}
-          className="rounded border px-1 py-0.5"
+          className="rounded-xl border border-hairline px-1 py-0.5"
           value={task.status}
           disabled={setStatus.isPending}
           onChange={(e) => setStatus.mutate({ id: task.id, status: e.target.value as TaskStatus })}
@@ -75,12 +75,12 @@ export function TaskCard({ task, plans }: Props) {
             </option>
           ))}
         </select>
-        <button type="button" className="rounded px-2 py-0.5 text-blue-700 hover:bg-blue-50" onClick={() => setEditing((v) => !v)}>
+        <button type="button" className="rounded-xl px-2 py-0.5 text-rausch hover:bg-rausch-tint" onClick={() => setEditing((v) => !v)}>
           {editing ? '닫기' : '편집'}
         </button>
         <button
           type="button"
-          className="rounded px-2 py-0.5 text-red-700 hover:bg-red-50"
+          className="rounded-xl px-2 py-0.5 text-error hover:bg-rausch-tint"
           onClick={() => remove.mutate()}
           disabled={remove.isPending}
         >
@@ -127,16 +127,16 @@ function TaskEditor({ task, plans, onDone }: { task: TaskWithContext; plans: Pla
       }}
     >
       <label className="block">
-        <span className="text-slate-600">제목</span>
-        <input className="mt-1 w-full rounded border px-2 py-1" value={title} onChange={(e) => setTitle(e.target.value)} />
+        <span className="text-muted">제목</span>
+        <input className="mt-1 w-full rounded-xl border border-hairline px-2 py-1" value={title} onChange={(e) => setTitle(e.target.value)} />
       </label>
       <label className="block">
-        <span className="text-slate-600">날짜</span>
-        <input type="date" className="mt-1 w-full rounded border px-2 py-1" value={date} onChange={(e) => setDate(e.target.value)} />
+        <span className="text-muted">날짜</span>
+        <input type="date" className="mt-1 w-full rounded-xl border border-hairline px-2 py-1" value={date} onChange={(e) => setDate(e.target.value)} />
       </label>
       <label className="block">
-        <span className="text-slate-600">주간 계획</span>
-        <select className="mt-1 w-full rounded border px-2 py-1" value={planId} onChange={(e) => setPlanId(e.target.value)}>
+        <span className="text-muted">주간 계획</span>
+        <select className="mt-1 w-full rounded-xl border border-hairline px-2 py-1" value={planId} onChange={(e) => setPlanId(e.target.value)}>
           <option value="">미연결</option>
           {plans.map((p) => (
             <option key={p.id} value={p.id}>
@@ -145,12 +145,12 @@ function TaskEditor({ task, plans, onDone }: { task: TaskWithContext; plans: Pla
           ))}
         </select>
       </label>
-      {error && <p role="alert" className="text-red-700">{error}</p>}
+      {error && <p role="alert" className="text-error">{error}</p>}
       <div className="flex gap-2">
-        <button type="submit" className="rounded bg-blue-600 px-3 py-1 text-white" disabled={save.isPending}>
+        <button type="submit" className="rounded-xl bg-rausch hover:bg-rausch-active px-3 py-1 text-white" disabled={save.isPending}>
           저장
         </button>
-        <button type="button" className="rounded border px-3 py-1" onClick={onDone}>
+        <button type="button" className="rounded-xl border border-hairline px-3 py-1" onClick={onDone}>
           취소
         </button>
       </div>

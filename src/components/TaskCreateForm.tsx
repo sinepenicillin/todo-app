@@ -29,7 +29,7 @@ export function TaskCreateForm({ date, plans }: { date: string; plans: PlanDTO[]
   return (
     <form
       aria-label="할 일 추가"
-      className="flex flex-wrap items-end gap-2 rounded border bg-white p-3"
+      className="flex flex-wrap items-end gap-2 rounded-xl border border-hairline bg-canvas shadow-card p-3"
       onSubmit={(e) => {
         e.preventDefault();
         if (title.trim() === '') {
@@ -41,17 +41,17 @@ export function TaskCreateForm({ date, plans }: { date: string; plans: PlanDTO[]
       }}
     >
       <label className="flex-1">
-        <span className="block text-sm text-slate-600">제목</span>
+        <span className="block text-sm text-muted">제목</span>
         <input
-          className="w-full rounded border px-2 py-1"
+          className="w-full rounded-xl border border-hairline px-2 py-1"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
           placeholder="예: 보고서 초안 쓰기"
         />
       </label>
       <label>
-        <span className="block text-sm text-slate-600">주간 계획</span>
-        <select className="rounded border px-2 py-1" value={planId} onChange={(e) => setPlanId(e.target.value)}>
+        <span className="block text-sm text-muted">주간 계획</span>
+        <select className="rounded-xl border border-hairline px-2 py-1" value={planId} onChange={(e) => setPlanId(e.target.value)}>
           <option value="">미연결</option>
           {plans.map((p) => (
             <option key={p.id} value={p.id}>
@@ -60,11 +60,11 @@ export function TaskCreateForm({ date, plans }: { date: string; plans: PlanDTO[]
           ))}
         </select>
       </label>
-      <button type="submit" className="rounded bg-blue-600 px-3 py-1.5 text-white" disabled={create.isPending}>
+      <button type="submit" className="rounded-xl bg-rausch hover:bg-rausch-active px-3 py-1.5 text-white" disabled={create.isPending}>
         추가
       </button>
       {error && (
-        <p role="alert" className="w-full text-sm text-red-700">
+        <p role="alert" className="w-full text-sm text-error">
           {error}
         </p>
       )}

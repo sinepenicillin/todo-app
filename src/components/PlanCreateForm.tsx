@@ -30,7 +30,7 @@ export function PlanCreateForm({ weekStart, goals }: { weekStart: string; goals:
   return (
     <form
       aria-label="주간 계획 추가"
-      className="flex flex-wrap items-end gap-2 rounded border bg-white p-3"
+      className="flex flex-wrap items-end gap-2 rounded-xl border border-hairline bg-canvas shadow-card p-3"
       onSubmit={(e) => {
         e.preventDefault();
         if (title.trim() === '') {
@@ -42,12 +42,12 @@ export function PlanCreateForm({ weekStart, goals }: { weekStart: string; goals:
       }}
     >
       <label className="flex-1">
-        <span className="block text-sm text-slate-600">계획 이름</span>
-        <input className="w-full rounded border px-2 py-1" value={title} onChange={(e) => setTitle(e.target.value)} />
+        <span className="block text-sm text-muted">계획 이름</span>
+        <input className="w-full rounded-xl border border-hairline px-2 py-1" value={title} onChange={(e) => setTitle(e.target.value)} />
       </label>
       <label>
-        <span className="block text-sm text-slate-600">1년 목표</span>
-        <select className="rounded border px-2 py-1" value={goalId} onChange={(e) => setGoalId(e.target.value)}>
+        <span className="block text-sm text-muted">1년 목표</span>
+        <select className="rounded-xl border border-hairline px-2 py-1" value={goalId} onChange={(e) => setGoalId(e.target.value)}>
           <option value="">미연결</option>
           {goals.map((g) => (
             <option key={g.id} value={g.id}>
@@ -56,10 +56,10 @@ export function PlanCreateForm({ weekStart, goals }: { weekStart: string; goals:
           ))}
         </select>
       </label>
-      <button type="submit" className="rounded bg-blue-600 px-3 py-1.5 text-white" disabled={create.isPending}>
+      <button type="submit" className="rounded-xl bg-rausch hover:bg-rausch-active px-3 py-1.5 text-white" disabled={create.isPending}>
         계획 추가
       </button>
-      {error && <p role="alert" className="w-full text-sm text-red-700">{error}</p>}
+      {error && <p role="alert" className="w-full text-sm text-error">{error}</p>}
     </form>
   );
 }

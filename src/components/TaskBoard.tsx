@@ -50,7 +50,7 @@ export function TaskBoard({ tasks, plans }: Props) {
   return (
     <div>
       {error && (
-        <p role="alert" className="mb-3 rounded border border-red-300 bg-red-50 p-2 text-sm text-red-800">
+        <p role="alert" className="mb-3 rounded-xl border border-hairline border-error bg-rausch-tint p-2 text-sm text-error">
           {error}
         </p>
       )}
@@ -72,7 +72,7 @@ function Column({ status, tasks, plans }: { status: TaskStatus; tasks: TaskWithC
       ref={setNodeRef}
       data-testid={`column-${status}`}
       aria-label={STATUS_LABEL[status]}
-      className={`min-h-40 rounded-lg p-2 ${isOver ? 'bg-blue-50' : 'bg-slate-100'}`}
+      className={`min-h-40 rounded-xl p-2 ${isOver ? 'bg-rausch-tint' : 'bg-surface-soft'}`}
     >
       <h2 className="mb-2 px-1 text-sm font-semibold">
         {STATUS_LABEL[status]} · {tasks.length}

@@ -19,20 +19,20 @@ export default function DayPage() {
     <section className="space-y-4">
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="text-xl font-semibold">일일 할 일</h1>
-        <button type="button" className="rounded border px-2 py-1" onClick={() => setDate(addDays(date, -1))}>
+        <button type="button" className="rounded-xl border border-hairline px-2 py-1" onClick={() => setDate(addDays(date, -1))}>
           ◀ 전날
         </button>
         <input
           type="date"
           aria-label="날짜 선택"
-          className="rounded border px-2 py-1"
+          className="rounded-xl border border-hairline px-2 py-1"
           value={date}
           onChange={(e) => e.target.value && setDate(e.target.value)}
         />
-        <button type="button" className="rounded border px-2 py-1" onClick={() => setDate(addDays(date, 1))}>
+        <button type="button" className="rounded-xl border border-hairline px-2 py-1" onClick={() => setDate(addDays(date, 1))}>
           다음날 ▶
         </button>
-        <button type="button" className="rounded border px-2 py-1" onClick={() => setDate(todayIso())}>
+        <button type="button" className="rounded-xl border border-hairline px-2 py-1" onClick={() => setDate(todayIso())}>
           오늘
         </button>
         <label className="flex items-center gap-1 text-sm">
@@ -43,8 +43,8 @@ export default function DayPage() {
 
       <TaskCreateForm date={date} plans={plans.data?.plans ?? []} />
 
-      {tasks.isLoading && <p className="text-slate-500">불러오는 중…</p>}
-      {tasks.isError && <p role="alert" className="text-red-700">할 일을 불러오지 못했습니다.</p>}
+      {tasks.isLoading && <p className="text-muted">불러오는 중…</p>}
+      {tasks.isError && <p role="alert" className="text-error">할 일을 불러오지 못했습니다.</p>}
       {tasks.data && <TaskBoard tasks={visible} plans={plans.data?.plans ?? []} />}
     </section>
   );

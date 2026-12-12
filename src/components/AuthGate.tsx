@@ -22,7 +22,7 @@ export function useMe() {
 export function AuthGate({ children }: { children: ReactNode }) {
   const me = useMe();
   if (me.isLoading) {
-    return <p className="text-slate-500">불러오는 중…</p>;
+    return <p className="text-muted">불러오는 중…</p>;
   }
   if (!me.data) {
     return <LoginPrompt />;
@@ -32,10 +32,10 @@ export function AuthGate({ children }: { children: ReactNode }) {
 
 function LoginPrompt() {
   return (
-    <section data-testid="login-prompt" className="mx-auto max-w-md space-y-4 rounded-lg border bg-white p-6 text-center">
+    <section data-testid="login-prompt" className="mx-auto max-w-md space-y-4 rounded-xl border border-hairline bg-canvas shadow-card p-6 text-center">
       <h1 className="text-xl font-semibold">로그인이 필요합니다</h1>
-      <p className="text-sm text-slate-600">할 일과 목표는 GitHub 계정으로 로그인한 본인만 볼 수 있습니다.</p>
-      <a href="/auth/github" className="inline-block rounded bg-slate-900 px-4 py-2 text-white">
+      <p className="text-sm text-muted">할 일과 목표는 GitHub 계정으로 로그인한 본인만 볼 수 있습니다.</p>
+      <a href="/auth/github" className="inline-block rounded-xl bg-rausch hover:bg-rausch-active px-4 py-2 text-white">
         GitHub로 로그인
       </a>
     </section>
@@ -62,7 +62,7 @@ export function AuthStatus() {
       <span data-testid="auth-username">{me.data.username}</span>
       <button
         type="button"
-        className="rounded border px-2 py-0.5 hover:bg-slate-100"
+        className="rounded-xl border border-hairline px-2 py-0.5 hover:bg-surface-soft"
         onClick={async () => {
           await fetch('/auth/logout', { method: 'POST' });
           queryClient.setQueryData(['me'], null);

@@ -19,7 +19,7 @@ export default function YearPage() {
           <input
             type="number"
             aria-label="연도 선택"
-            className="w-28 rounded border px-2 py-1"
+            className="w-28 rounded-xl border border-hairline px-2 py-1"
             value={year}
             onChange={(e) => {
               const next = Number(e.target.value);
@@ -31,8 +31,8 @@ export default function YearPage() {
 
       <GoalCreateForm year={year} />
 
-      {goals.isLoading && <p className="text-slate-500">불러오는 중…</p>}
-      {goals.data && goals.data.goals.length === 0 && <p className="text-slate-500">{year}년 목표가 없습니다.</p>}
+      {goals.isLoading && <p className="text-muted">불러오는 중…</p>}
+      {goals.data && goals.data.goals.length === 0 && <p className="text-muted">{year}년 목표가 없습니다.</p>}
       <div className="space-y-3">
         {(goals.data?.goals ?? []).map((goal) => (
           <GoalRow key={goal.id} goal={goal} />

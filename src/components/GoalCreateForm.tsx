@@ -22,7 +22,7 @@ export function GoalCreateForm({ year }: { year: number }) {
   return (
     <form
       aria-label="1년 목표 추가"
-      className="flex flex-wrap items-end gap-2 rounded border bg-white p-3"
+      className="flex flex-wrap items-end gap-2 rounded-xl border border-hairline bg-canvas shadow-card p-3"
       onSubmit={(e) => {
         e.preventDefault();
         if (title.trim() === '') {
@@ -34,13 +34,13 @@ export function GoalCreateForm({ year }: { year: number }) {
       }}
     >
       <label className="flex-1">
-        <span className="block text-sm text-slate-600">목표 이름 ({year})</span>
-        <input className="w-full rounded border px-2 py-1" value={title} onChange={(e) => setTitle(e.target.value)} />
+        <span className="block text-sm text-muted">목표 이름 ({year})</span>
+        <input className="w-full rounded-xl border border-hairline px-2 py-1" value={title} onChange={(e) => setTitle(e.target.value)} />
       </label>
-      <button type="submit" className="rounded bg-blue-600 px-3 py-1.5 text-white" disabled={create.isPending}>
+      <button type="submit" className="rounded-xl bg-rausch hover:bg-rausch-active px-3 py-1.5 text-white" disabled={create.isPending}>
         목표 추가
       </button>
-      {error && <p role="alert" className="w-full text-sm text-red-700">{error}</p>}
+      {error && <p role="alert" className="w-full text-sm text-error">{error}</p>}
     </form>
   );
 }

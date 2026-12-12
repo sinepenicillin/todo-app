@@ -16,24 +16,24 @@ export default function WeekPage() {
     <section className="space-y-4">
       <div className="flex flex-wrap items-center gap-3">
         <h1 className="text-xl font-semibold">주간 계획</h1>
-        <button type="button" className="rounded border px-2 py-1" onClick={() => setWeekStart(addDays(weekStart, -7))}>
+        <button type="button" className="rounded-xl border border-hairline px-2 py-1" onClick={() => setWeekStart(addDays(weekStart, -7))}>
           ◀ 이전 주
         </button>
         <span data-testid="week-range" className="text-sm">
           {weekStart} ~ {addDays(weekStart, 6)}
         </span>
-        <button type="button" className="rounded border px-2 py-1" onClick={() => setWeekStart(addDays(weekStart, 7))}>
+        <button type="button" className="rounded-xl border border-hairline px-2 py-1" onClick={() => setWeekStart(addDays(weekStart, 7))}>
           다음 주 ▶
         </button>
-        <button type="button" className="rounded border px-2 py-1" onClick={() => setWeekStart(mondayOf(todayIso()))}>
+        <button type="button" className="rounded-xl border border-hairline px-2 py-1" onClick={() => setWeekStart(mondayOf(todayIso()))}>
           이번 주
         </button>
       </div>
 
       <PlanCreateForm weekStart={weekStart} goals={goals.data?.goals ?? []} />
 
-      {plans.isLoading && <p className="text-slate-500">불러오는 중…</p>}
-      {plans.data && plans.data.plans.length === 0 && <p className="text-slate-500">이 주의 계획이 없습니다.</p>}
+      {plans.isLoading && <p className="text-muted">불러오는 중…</p>}
+      {plans.data && plans.data.plans.length === 0 && <p className="text-muted">이 주의 계획이 없습니다.</p>}
       <div className="space-y-3">
         {(plans.data?.plans ?? []).map((plan) => (
           <PlanRow key={plan.id} plan={plan} goals={goals.data?.goals ?? []} />

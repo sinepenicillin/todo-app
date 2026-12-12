@@ -1,0 +1,23 @@
+# dependencies
+node_modules/
+
+# next.js
+.next/
+next-env.d.ts
+out/
+
+# env files (never commit real values)
+.env
+.env.local
+.env*.local
+
+# tests and reports
+coverage/
+playwright-report/
+test-results/
+.tmp/
+
+# misc
+.DS_Store
+*.log
+.omc/
